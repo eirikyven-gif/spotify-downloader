@@ -1,0 +1,30 @@
+spotDL for macOS
+
+Krever macOS 12 eller nyere, Apple Silicon (M-serien) og nettilgang.
+Pakken inneholder spotDL 4.6.0, FFmpeg og ffprobe 9.0.1 (LGPL) og Deno 2.9.8.
+
+1. Pakk ut hele ZIP-filen i Finder.
+2. Dobbeltklikk på Start spotDL.command i den utpakkede mappen.
+3. spotDL åpner http://127.0.0.1:8800/ i standardnettleseren.
+   Hvis siden åpnes før serveren er klar, last siden på nytt.
+4. La Terminal-vinduet stå åpent mens du bruker spotDL.
+   Trykk Ctrl+C i Terminal-vinduet for å stoppe serveren.
+
+Pakken er ikke notarisert av Apple. Hvis macOS blokkerer oppstart, se Apples
+veiledning for åpning av en app fra en ukjent utvikler:
+https://support.apple.com/guide/mac-help/mh40616/mac
+
+Webgrensesnittet er begrenset til enkeltspor. Bruk nedlastingsknappen i
+nettleseren for å ta vare på lydfilen. Nettleseren bestemmer hvor den lagres.
+
+spotDL
+https://github.com/spotDL/spotify-downloader/releases/tag/v4.6.0
+
+FFmpeg, ffprobe og tilhørende biblioteker
+https://github.com/dfloresc/ffmpeg-macos-builds/releases/tag/v9.0.1-1
+Se Lisenser/FFmpeg/BUILDINFO.txt for eksakte kilder og byggeinnstillinger.
+De tilsvarende kildene og byggeskriptene er også tilgjengelige i den separate
+ZIP-filen FFmpeg-9.0.1-kildekode.zip som følger med distribusjonen.
+
+Deno
+https://github.com/denoland/deno/releases/tag/v2.9.8

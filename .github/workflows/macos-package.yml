@@ -1,0 +1,43 @@
+name: Package spotDL for macOS
+
+on:
+  push:
+    branches:
+      - package/spotdl-macos-v4.6.0
+    paths:
+      - .github/workflows/macos-package.yml
+      - scripts/macos-package/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spotdl-macos-release-v4.6.0
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'eirikyven-gif/spotify-downloader'
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build and verify ZIPs
+        run: scripts/macos-package/build.sh dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v4.6.0-macos-arm64.1
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            for asset in dist/*.zip; do
+              if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "${asset##*/}"; then
+                gh release upload "$TAG" "$asset"
+              fi
+            done
+          else
+            gh release create "$TAG" dist/*.zip \
+              --target 58ced9af69dce17d33ff280bafbcc917a9dba0aa \
+              --title 'spotDL 4.6.0 for macOS (Apple Silicon)' \
+              --notes-file scripts/macos-package/release-notes.md
+          fi
