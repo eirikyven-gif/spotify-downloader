@@ -1,4 +1,5 @@
 import AppKit
+import Darwin
 
 final class Launcher: NSObject, NSApplicationDelegate {
     private let server = Process()
@@ -85,7 +86,7 @@ final class Launcher: NSObject, NSApplicationDelegate {
         let portLength = length
         let result = withUnsafeMutablePointer(to: &name) { pointer in
             pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) { socketAddress in
-                guard bind(descriptor, socketAddress, portLength) == 0 else { return Int32(-1) }
+                guard Darwin.bind(descriptor, socketAddress, portLength) == 0 else { return Int32(-1) }
                 return getsockname(descriptor, socketAddress, &length)
             }
         }
